@@ -70,7 +70,7 @@ All creation nodes need to be executed, all nodes of the json of the Genesis blo
 
 for accessing remotely
 
->`>geth --datadir ./data1 --rpc --rpcaddr localhost --rpcport 8545 --rpcapi "web3,eth" --rpccorsdomain "https://localhost:8000"`
+>`>geth --datadir ./data1 --rpc --rpcport 8545 --rpcaddr 0.0.0.0 --rpccorsdomain "*" --rpcapi "eth,web3"`
 
 Other nodes, please change the port and storage directory on the same machine.
 >`geth  --datadir ./data2  --ipcdisable --port 61911 --rpcport 8201 --bootnodes "enode://a54c54766ec1c36630f9fd43131e99ef6d46bbfe285c2d7e8fa0bea23852feb13b856bbaf404d16415aea1a12e6a1ecab8f45ce3a7cafa182f9cbc61469be03d@127.0.0.1:61910"   console`
