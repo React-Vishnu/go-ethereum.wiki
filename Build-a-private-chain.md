@@ -17,7 +17,7 @@ When starting the chain, you need to pre-define the address of the creation cons
 Suppose that this plan starts a chain of 5 nodes on one machine, and the planned node directory is data1-data5.
 
 >`> geth --datadir ./data1 console
- personal.newAccount('meitu')
+ personal.newAccount('vishnu')
 "0xe1ecd0e48c0262ae407a8873a86d0899c9a2b9d8"
 `
 
@@ -81,12 +81,12 @@ Each node has nodes that can communicate
 >`> admin.peers`
 
 ## **Mining**
-The default miner address of the Meitu Ethereum dpos is also the 0th of the account. But the difference with Ethereum is that Ethereum uses coinbase as the miner's address, we use the validator as the miner's address, and the coinbase retains it as a reward only address. Need to modify please call
+The default miner address of the Ethereum dpos is also the 0th of the account. But the difference with Ethereum is that Ethereum uses coinbase as the miner's address, we use the validator as the miner's address, and the coinbase retains it as a reward only address. Need to modify please call
 >`> miner.setValidator(eth.accounts[0])`
 
 # Start mining
 
->`> personal.unlockAccount(eth.validator,'meitu',0)
+>`> personal.unlockAccount(eth.validator,'vishnu',0)
 > miner.start(1)
 
 INFO [06-27|16:47:35] Transaction pool price threshold updated price=18000000000
