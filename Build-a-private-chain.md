@@ -2,10 +2,10 @@
 In the default consensus code, the consensus size (maxValidatorSize) is set to 21, which may not be convenient when validating locally. It is recommended to verify the size of the consensus and verify it (usually 5, the consensus size of 3 will result in 3*2/3+1=3).
 
 The code directory is /consensus/dpos/dpos.go#L36
-`maxValidatorSize = 21 => 5`
+>`maxValidatorSize = 21 => 5`
 
 Compile after the modification is complete
-`> make geth`
+>`> make geth`
 
 ## Account preparation
 
@@ -13,19 +13,22 @@ When starting the chain, you need to pre-define the address of the creation cons
 
 Suppose that this plan starts a chain of 5 nodes on one machine, and the planned node directory is data1-data5.
 
-`> geth --datadir ./data1 console
-> personal.newAccount('meitu')
+>`> geth --datadir ./data1 console
+ personal.newAccount('meitu')
 "0xe1ecd0e48c0262ae407a8873a86d0899c9a2b9d8"
 `
+
 An account is required on each creation node. Delete the created Genesis block information after 5 accounts are executed.
 
-`> rm -rf ./data*/geth`
+>`> rm -rf ./data*/geth`
 
 ## Genesis block file preparation
 
 Modify the validators in the configuration file dpos_test_genesis.json to your creation node address. 
 E.g:
-`{
+
+
+>`{
     "config": {
         "chainId": 9999,
         "eip155Block": 0,
@@ -55,31 +58,32 @@ E.g:
 ## Initialize the creation block
 All creation nodes need to be executed, all nodes of the json of the Genesis block are consistent
 
-`> geth --datadir ./data1 init ./dpos_test_genesis.json`
+>`> geth --datadir ./data1 init ./dpos_test_genesis.json`
 
 ## Start chain
 
  First node
-`> geth  --datadir ./data1  --ipcdisable --port 61910 --rpcport 8200  console`
+>`> geth  --datadir ./data1  --ipcdisable --port 61910 --rpcport 8200  console`
 
 Other nodes, please change the port and storage directory on the same machine.
-`geth  --datadir ./data2  --ipcdisable --port 61911 --rpcport 8201 --bootnodes "enode://a54c54766ec1c36630f9fd43131e99ef6d46bbfe285c2d7e8fa0bea23852feb13b856bbaf404d16415aea1a12e6a1ecab8f45ce3a7cafa182f9cbc61469be03d@127.0.0.1:61910"   console`
+>`geth  --datadir ./data2  --ipcdisable --port 61911 --rpcport 8201 --bootnodes "enode://a54c54766ec1c36630f9fd43131e99ef6d46bbfe285c2d7e8fa0bea23852feb13b856bbaf404d16415aea1a12e6a1ecab8f45ce3a7cafa182f9cbc61469be03d@127.0.0.1:61910"   console`
 
 Here to increase node discovery, add bootnode (modified to the address of your first boot node)
 
 After all nodes are started, confirm that all nodes have a validator
-`> eth.validator`
+>`> eth.validator`
 
 Each node has nodes that can communicate
 
-`> admin.peers`
+>`> admin.peers`
+
 ## **Mining**
 The default miner address of the Meitu Ethereum dpos is also the 0th of the account. But the difference with Ethereum is that Ethereum uses coinbase as the miner's address, we use the validator as the miner's address, and the coinbase retains it as a reward only address. Need to modify please call
-`> miner.setValidator(eth.accounts[0])`
+>`> miner.setValidator(eth.accounts[0])`
 
 # Start mining
 
-`> personal.unlockAccount(eth.validator,'meitu',0)
+>`> personal.unlockAccount(eth.validator,'meitu',0)
 > miner.start(1)
 
 INFO [06-27|16:47:35] Transaction pool price threshold updated price=18000000000
