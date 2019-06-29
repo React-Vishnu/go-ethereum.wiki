@@ -7,6 +7,9 @@ The code directory is /consensus/dpos/dpos.go#L36
 Compile after the modification is complete
 >`> make geth`
 
+copy the geth file from build/bin to /usr/bin/ to run geth globally
+
+>`sudo cp /var/www/html/go-ethereum-master/build/bin/geth /usr/bin/`
 ## Account preparation
 
 When starting the chain, you need to pre-define the address of the creation consensus node in the creation of the world. These addresses must be real. Otherwise, you will not be able to block and cannot be elected. Therefore, some accounts need to be generated in advance. It can be generated according to the normal mode of Ethereum. Delete the geoth directory in datadir after the build is complete, and keep the keystore for dpos.
