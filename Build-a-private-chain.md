@@ -16,9 +16,9 @@ When starting the chain, you need to pre-define the address of the creation cons
 
 Suppose that this plan starts a chain of 5 nodes on one machine, and the planned node directory is data1-data5.
 
->`> geth --datadir ./data1 console
- personal.newAccount('vishnu')
-"0xe1ecd0e48c0262ae407a8873a86d0899c9a2b9d8"
+>`> geth --datadir ./data1 console`
+>`> personal.newAccount('vishnu')`
+>`>"0xe1ecd0e48c0262ae407a8873a86d0899c9a2b9d8"
 `
 
 An account is required on each creation node. Delete the created Genesis block information after 5 accounts are executed.
